@@ -1,0 +1,81 @@
+[
+  {
+    "unit": 1,
+    "title": "Register Transfer and Microoperations; Basic Computer Organization and Design",
+    "lectures": 13,
+    "weightage": 29,
+    "cos": "CO1, CO2",
+    "topics": [
+      "Register Transfer Language",
+      "Register Transfer",
+      "Bus and Memory Transfers",
+      "Arithmetic, Logic and Shift Micro-Operations",
+      "Arithmetic Logic Shift Unit",
+      "Instruction Codes",
+      "Computer Registers and Computer Instructions",
+      "Timing and Control; Instruction Cycle",
+      "Memory Reference Instructions, Input-Output and Interrupt",
+      "Complete Computer Description; Design of Basic Computer; Design of Accumulator Logic"
+    ]
+  },
+  {
+    "unit": 2,
+    "title": "CPU, Pipeline and Vector Processing",
+    "lectures": 12,
+    "weightage": 26,
+    "cos": "CO2, CO3",
+    "topics": [
+      "General Register Organization and Stack Organization",
+      "Instruction Formats",
+      "Addressing Modes",
+      "Parallel Processing and Pipelining",
+      "Arithmetic Pipeline and Instruction Pipeline",
+      "RISC Pipeline"
+    ]
+  },
+  {
+    "unit": 3,
+    "title": "Performance Measures",
+    "lectures": 4,
+    "weightage": 9,
+    "cos": "CO3",
+    "topics": [
+      "Performance and Cost; Purchasing Perspective",
+      "Design Perspective; Latency and Throughput",
+      "Performance and Time; Clocks, CPU Time and CPU Cycles",
+      "Instruction/Cycle/Time Relationships; CIPS, MIPS and Benchmarks",
+      "SPEC89 and SPEC95; Amdahl’s Law; Estimating Improvements; Limitations of Poor Metrics"
+    ]
+  },
+  {
+    "unit": 4,
+    "title": "Computer Arithmetic",
+    "lectures": 8,
+    "weightage": 18,
+    "cos": "CO1, CO4",
+    "topics": [
+      "Number Systems: Binary, Octal, Decimal and Hexadecimal",
+      "Signed Integers: Sign-Magnitude, 1’s Complement and 2’s Complement",
+      "Addition and Subtraction Algorithms",
+      "Multiplication Algorithms"
+    ]
+  },
+  {
+    "unit": 5,
+    "title": "Memory Organization",
+    "lectures": 8,
+    "weightage": 18,
+    "cos": "CO5",
+    "topics": [
+      "Memory Construction: Size, Speed, Cost and Data Units",
+      "Memory Technologies: PROM, EEPROM, DRAM and SRAM",
+      "Memory Hierarchy and Locality",
+      "Simple Cache; Miss Rate and Block Size",
+      "Cache Mapping: Direct, Associative and Set-Associative",
+      "Processor Performance and Miss Penalty",
+      "Cache Read/Load/Fetch; Replacement and Write Policies",
+      "Cache Operation, Tag Size and Performance Examples",
+      "Virtual-to-Physical Address Mapping"
+    ]
+  }
+]

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>COA | CEUC202 – DEPSTAR CHARUSAT</title>
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+  <body>
+    <div id="site-navbar"></div>
+    <header class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">B.Tech. · Semester IV · CEUC202</span>
+          <h1>Computer Organization<br />&amp; Architecture</h1>
+          <p>
+            Understand how a computer works—from digital logic and arithmetic
+            circuits to CPU organization, pipelining, performance and memory
+            hierarchy.
+          </p>
+          <a class="btn" href="syllabus.html">Explore syllabus</a
+          ><a class="btn secondary" href="question-bank.html"
+            >Practice questions</a
+          >
+        </div>
+        <div class="hero-panel">
+          <h3>Course at a glance</h3>
+          <div class="meta-row">
+            <span>Teaching scheme</span><strong>3–0–0</strong>
+          </div>
+          <div class="meta-row"><span>Credits</span><strong>3</strong></div>
+          <div class="meta-row">
+            <span>Effective marks</span><strong>100</strong>
+          </div>
+          <div class="meta-row">
+            <span>Course outcomes</span><strong>CO1–CO5</strong>
+          </div>
+          <div class="meta-row">
+            <span>Course type</span><strong>Theory</strong>
+          </div>
+          <div class="meta-row">
+            <span>Course teachers</span>
+            <strong>4 faculty members</strong>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section class="section">
+        <div class="container stats-grid">
+          <div class="stat"><strong>5</strong><span>Syllabus units</span></div>
+          <div class="stat">
+            <strong>45</strong><span>Planned lectures</span>
+          </div>
+          <div class="stat"><strong>5</strong><span>Course outcomes</span></div>
+          <div class="stat">
+            <strong>100</strong><span>Effective marks</span>
+          </div>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container panel">
+          <h2>Course teachers</h2>
+          <div class="meta-row"><span>1</span><strong>Mr. Prashant Jadav</strong></div>
+          <div class="meta-row"><span>2</span><strong>Mr. Siddharth Shah</strong></div>
+          <div class="meta-row"><span>3</span><strong>Ms. Chintal Raval</strong></div>
+          <div class="meta-row"><span>4</span><strong>Ms. Priyanka Padhiyar</strong></div>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2>Explore the course</h2>
+              <p>Course content and learning support.</p>
+            </div>
+          </div>
+          <div class="cards">
+            <a class="card" href="syllabus.html"
+              ><h3>Detailed syllabus</h3>
+              <p>Five units, lecture allocation and CO mapping.</p></a
+            ><a class="card" href="lectures.html"
+              ><h3>Lecture plan</h3>
+              <p>Recommended 45-lecture sequence.</p></a
+            ><a class="card" href="question-bank.html"
+              ><h3>Question bank</h3>
+              <p>Conceptual and application-oriented practice.</p></a
+            ><a class="card" href="gate-pyqs.html"
+              ><h3>GATE CS preparation</h3>
+              <p>Topic-wise previous-year question mapping.</p></a
+            ><a class="card" href="resources.html"
+              ><h3>Learning resources</h3>
+              <p>Textbooks and reference material.</p></a
+            ><a class="card" href="interactive/index.html"
+              ><h3>Interactive learning</h3>
+              <p>Number system, pipeline and cache tools.</p></a
+            >
+          </div>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container">
+          <div class="section-head">
+            <h2>Course units</h2>
+            <a href="syllabus.html">Full syllabus →</a>
+          </div>
+          <div class="unit-grid" id="unit-cards"></div>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container panel">
+          <h2>Latest announcement</h2>
+          <div class="notice">
+            Welcome to COA (CEUC202). Course notices and updates will be
+            published here.
+          </div>
+        </div>
+      </section>
+    </main>
+    <div id="site-footer"></div>
+    <script src="assets/js/script.js"></script>
+    <script>
+      fetch("data/units.json")
+        .then((r) => r.json())
+        .then(
+          (us) =>
+            (document.getElementById("unit-cards").innerHTML = us
+              .map(
+                (u) =>
+                  `<a class="unit-card" href="units/unit${u.unit}.html"><span class="unit-num">U${u.unit}</span><span><h3>${u.title}</h3><p>${u.lectures} lectures · ${u.weightage}% weightage</p></span></a>`,
+              )
+              .join("")),
+        );
+    </script>
+  </body>
+</html>

@@ -1,0 +1,77 @@
+[
+  {
+    "id": "COA-U4-001",
+    "unit": 4,
+    "topic": "Number systems",
+    "type": "Conceptual",
+    "question": "Which representation has two representations of zero?",
+    "options": [
+      "Sign-magnitude",
+      "Two’s complement",
+      "Excess-3",
+      "Gray code"
+    ],
+    "answer": 0,
+    "explanation": "Sign-magnitude has both positive zero and negative zero."
+  },
+  {
+    "id": "COA-U4-002",
+    "unit": 4,
+    "topic": "Complements",
+    "type": "Conceptual",
+    "question": "For an n-bit binary number, the 2’s complement is obtained by:",
+    "options": [
+      "Inverting all bits only",
+      "Adding one to the 1’s complement",
+      "Appending a zero",
+      "Shifting right"
+    ],
+    "answer": 1,
+    "explanation": "Take the 1’s complement and add one."
+  },
+  {
+    "id": "COA-U3-001",
+    "unit": 3,
+    "topic": "Performance",
+    "type": "Conceptual",
+    "question": "CPU execution time is commonly expressed as:",
+    "options": [
+      "Instruction count × CPI × clock cycle time",
+      "CPI / instruction count",
+      "Clock rate × CPI",
+      "Instruction count / clock cycle time"
+    ],
+    "answer": 0,
+    "explanation": "CPU time = Instruction Count × CPI × Clock Cycle Time."
+  },
+  {
+    "id": "COA-U5-001",
+    "unit": 5,
+    "topic": "Cache",
+    "type": "Conceptual",
+    "question": "A cache hit occurs when:",
+    "options": [
+      "The requested block is found in cache",
+      "The cache is full",
+      "A page fault occurs",
+      "The CPU changes privilege mode"
+    ],
+    "answer": 0,
+    "explanation": "A hit means the requested data or instruction is present in the cache."
+  },
+  {
+    "id": "COA-U2-001",
+    "unit": 2,
+    "topic": "Pipelining",
+    "type": "Conceptual",
+    "question": "The primary benefit of instruction pipelining is improved:",
+    "options": [
+      "Instruction throughput",
+      "Instruction set size",
+      "Memory capacity",
+      "Clock-cycle count per instruction in every case"
+    ],
+    "answer": 0,
+    "explanation": "Pipelining overlaps instruction stages and improves throughput."
+  }
+]
