@@ -74,8 +74,7 @@
       "Cache Mapping: Direct, Associative and Set-Associative",
       "Processor Performance and Miss Penalty",
       "Cache Read/Load/Fetch; Replacement and Write Policies",
-      "Cache Operation, Tag Size and Performance Examples",
-      "Virtual-to-Physical Address Mapping"
+      "Cache Operation, Tag Size and Performance Examples"
     ]
   }
 ]

@@ -80,14 +80,14 @@
               ><h3>Detailed syllabus</h3>
               <p>Five units, lecture allocation and CO mapping.</p></a
             ><a class="card" href="lectures.html"
-              ><h3>Lecture plan</h3>
+              ><h3>Lecture notes</h3>
               <p>Recommended 45-lecture sequence.</p></a
+            ><a class="card" href="evaluation.html"
+              ><h3>Evaluation scheme</h3>
+              <p>Internal and external assessment breakdown.</p></a
             ><a class="card" href="question-bank.html"
               ><h3>Question bank</h3>
               <p>Conceptual and application-oriented practice.</p></a
-            ><a class="card" href="gate-pyqs.html"
-              ><h3>GATE CS preparation</h3>
-              <p>Topic-wise previous-year question mapping.</p></a
             ><a class="card" href="resources.html"
               ><h3>Learning resources</h3>
               <p>Textbooks and reference material.</p></a
@@ -96,15 +96,6 @@
               <p>Number system, pipeline and cache tools.</p></a
             >
           </div>
-        </div>
-      </section>
-      <section class="section">
-        <div class="container">
-          <div class="section-head">
-            <h2>Course units</h2>
-            <a href="syllabus.html">Full syllabus →</a>
-          </div>
-          <div class="unit-grid" id="unit-cards"></div>
         </div>
       </section>
       <section class="section">
@@ -119,18 +110,5 @@
     </main>
     <div id="site-footer"></div>
     <script src="assets/js/script.js"></script>
-    <script>
-      fetch("data/units.json")
-        .then((r) => r.json())
-        .then(
-          (us) =>
-            (document.getElementById("unit-cards").innerHTML = us
-              .map(
-                (u) =>
-                  `<a class="unit-card" href="units/unit${u.unit}.html"><span class="unit-num">U${u.unit}</span><span><h3>${u.title}</h3><p>${u.lectures} lectures · ${u.weightage}% weightage</p></span></a>`,
-              )
-              .join("")),
-        );
-    </script>
   </body>
 </html>

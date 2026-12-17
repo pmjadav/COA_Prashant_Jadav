@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>MCQ Exam | COA</title>
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+  <body>
+    <div id="site-navbar"></div>
+    <header class="page-hero"><div class="container"><span class="eyebrow">B.Tech. Semester IV · CEUC202</span><h1>MCQ exam</h1><p>Attempt the questions and submit to view your score.</p></div></header>
+    <main class="content">
+      <div class="container">
+        <div class="panel">
+          <form id="mcq-exam"><div id="exam-questions"></div><button class="btn" type="submit">Submit exam</button></form>
+          <div id="exam-result" class="tool-output" hidden></div>
+        </div>
+        <a class="btn secondary" href="question-bank.html">Back to question bank</a>
+      </div>
+    </main>
+    <div id="site-footer"></div>
+    <script src="assets/js/script.js"></script>
+    <script>
+      let questions = [];
+      fetch("data/mcqs.json")
+        .then((r) => r.json())
+        .then((qs) => {
+          questions = qs;
+          document.getElementById("exam-questions").innerHTML = qs.map((q, i) => `<div class="question"><span class="tag">Unit ${q.unit}</span><h3>${i + 1}. ${q.question}</h3>${q.options.map((o, j) => `<label class="option"><input type="radio" name="${q.id}" value="${j}">${String.fromCharCode(65 + j)}. ${o}</label>`).join("")}</div>`).join("");
+        });
+      document.getElementById("mcq-exam").addEventListener("submit", (event) => {
+        event.preventDefault();
+        let score = 0;
+        questions.forEach((q) => {
+          const selected = document.querySelector(`input[name="${q.id}"]:checked`);
+          if (selected && Number(selected.value) === q.answer) score++;
+        });
+        const result = document.getElementById("exam-result");
+        result.hidden = false;
+        result.textContent = `Score: ${score} / ${questions.length}`;
+      });
+    </script>
+  </body>
+</html>

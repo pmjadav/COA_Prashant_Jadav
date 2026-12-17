@@ -1,1 +1,80 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lecture Plan | COA</title><link rel="stylesheet" href="assets/css/style.css"></head><body><div id="site-navbar"></div><header class="page-hero"><div class="container"><span class="eyebrow">B.Tech. Semester IV · CEUC202</span><h1>Lecture plan</h1><p>Suggested 45-lecture sequence.</p></div></header><main class="content"><div class="container"><div class="notice">Recommended sequence: Unit 4 → Unit 1 → Unit 2 → Unit 3 → Unit 5. This sequence supports prerequisite progression without changing official unit numbering.</div><div id="plan"></div></div></main><div id="site-footer"></div><script src="assets/js/script.js"></script></body></html><script>fetch('data/units.json').then(r=>r.json()).then(us=>{let n=1;document.getElementById('plan').innerHTML=[4,1,2,3,5].map(k=>{let u=us.find(x=>x.unit===k);return `<div class="panel"><h2>Unit ${u.unit}: ${u.title}</h2><p>${u.lectures} lectures · ${u.cos}</p><table class="data-table"><tr><th>Planning no.</th><th>Topic block</th></tr>${u.topics.map(t=>`<tr><td>${n++}</td><td>${t}</td></tr>`).join('')}</table></div>`}).join('')})</script>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Lecture Notes | COA</title>
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+  <body>
+    <div id="site-navbar"></div>
+    <header class="page-hero">
+      <div class="container">
+        <span class="eyebrow">B.Tech. Semester IV · CEUC202</span>
+        <h1>Lecture notes</h1>
+        <p>Suggested 45-lecture sequence.</p>
+      </div>
+    </header>
+    <main class="content">
+      <div class="container">
+        <div class="notice">
+          Recommended sequence: Unit 4 → Unit 1 → Unit 2 → Unit 3 → Unit 5.
+          This sequence supports prerequisite progression without changing
+          official unit numbering.
+        </div>
+        <div id="plan"></div>
+      </div>
+    </main>
+    <div id="site-footer"></div>
+    <script src="assets/js/script.js"></script>
+    <script>
+      fetch("data/units.json")
+        .then((r) => r.json())
+        .then((us) => {
+          let n = 1;
+          const lectureNotes = {
+            5: {
+              "Memory Construction: Size, Speed, Cost and Data Units":
+                "coa_unit5_lec_01_Memory_Fundamentals.pdf",
+              "Memory Technologies: PROM, EEPROM, DRAM and SRAM":
+                "coa_unit5_lec_02_Memory_Technologies.pdf",
+              "Memory Hierarchy and Locality":
+                "coa_unit5_lec_03_Hierarchy_and_Locality.pdf",
+              "Simple Cache; Miss Rate and Block Size":
+                "coa_unit5_lec_04_Cache_Fundamentals.pdf",
+              "Cache Mapping: Direct, Associative and Set-Associative":
+                "coa_unit5_lec_05_Cache_Mapping.pdf",
+              "Processor Performance and Miss Penalty":
+                "coa_unit5_lec_06_Processor_Performance.pdf",
+              "Cache Read/Load/Fetch; Replacement and Write Policies":
+                "coa_unit5_lec_07_Cache_Policies.pdf",
+              "Cache Operation, Tag Size and Performance Examples":
+                "coa_unit5_lec_08_Tag_Size_and_Analysis.pdf",
+            },
+          };
+          document.getElementById("plan").innerHTML = [4, 1, 2, 3, 5]
+            .map((k) => {
+              const u = us.find((x) => x.unit === k);
+              return `<div class="panel">
+                <h2>Unit ${u.unit}: ${u.title}</h2>
+                <p>${u.lectures} lectures · ${u.cos}</p>
+                <table class="data-table">
+                  <tr><th>Topic no.</th><th>Unit / topic</th><th>Lecture note</th></tr>
+                  ${u.topics
+                    .map(
+                      (t) =>
+                        `<tr>
+                          <td>${n++}</td>
+                          <td>${t}</td>
+                          <td>${lectureNotes[k]?.[t] ? `<a href="files/notes/${lectureNotes[k][t]}" target="_blank" rel="noopener">Download PDF</a>` : '<span class="muted">To be published</span>'}</td>
+                        </tr>`,
+                    )
+                    .join("")}
+                </table>
+              </div>`;
+            })
+            .join("");
+        });
+    </script>
+  </body>
+</html>
